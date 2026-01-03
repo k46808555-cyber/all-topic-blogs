@@ -1,0 +1,249 @@
+<!-- ===============================
+MODERN BLOG WEBSITE (MULTI-PAGE)
+Tech Stack: HTML + CSS + JavaScript (No Frameworks)
+Pages:
+1) index.html  (Home)
+2) blogs.html  (Blog list)
+3) post.html   (Single post)
+4) about.html  (About)
+5) contact.html(Contact)
+Shared: style.css, script.js
+=============================== -->
+
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Blog | Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Modern<span>Blog</span></div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="hero">
+  <h1 class="fade-in">Write. Share. Inspire.</h1>
+  <p class="fade-in delay">A modern JavaScript-powered blog platform</p>
+  <a href="blogs.html" class="btn">Read Blogs</a>
+</section>
+
+<section class="features">
+  <div class="card">⚡ Fast & Lightweight</div>
+  <div class="card">🎨 Modern UI</div>
+  <div class="card">🧠 Interactive JavaScript</div>
+</section>
+
+<footer>© 2026 Modern Blog</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ================= blogs.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blogs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Modern<span>Blog</span></div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="container">
+  <h2>Latest Blogs</h2>
+  <input type="text" placeholder="Search blogs..." onkeyup="searchBlogs(this.value)" />
+  <div id="blogList" class="blog-grid"></div>
+</section>
+
+<footer>© 2026 Modern Blog</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ================= post.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blog Post</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Modern<span>Blog</span></div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="container">
+  <h1 id="postTitle"></h1>
+  <p class="muted">Published on <span id="postDate"></span></p>
+  <p id="postContent"></p>
+  <button class="like-btn" onclick="likePost()">❤️ Like (<span id="likeCount">0</span>)</button>
+</section>
+
+<footer>© 2026 Modern Blog</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ================= about.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Modern<span>Blog</span></div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="container">
+  <h2>About This Blog</h2>
+  <p>This is a modern, responsive blog website built using pure HTML, CSS, and JavaScript with animations and interactivity.</p>
+</section>
+
+<footer>© 2026 Modern Blog</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ================= contact.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Modern<span>Blog</span></div>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="container">
+  <h2>Contact Me</h2>
+  <form onsubmit="sendMessage(event)">
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea placeholder="Message" required></textarea>
+    <button class="btn">Send</button>
+  </form>
+</section>
+
+<footer>© 2026 Modern Blog</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ================= style.css ================= -->
+<style>
+*{box-sizing:border-box;font-family:Inter,Arial}
+body{margin:0;background:#f5f7fb;color:#222}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#111;color:#fff}
+.logo span{color:#4f9cff}
+nav a{color:#fff;margin:0 10px;text-decoration:none}
+.menu-btn{display:none}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(135deg,#4f9cff,#6f5cff);color:#fff}
+.btn{background:#fff;color:#4f9cff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:bold}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:40px}
+.card{background:#fff;padding:20px;border-radius:12px;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+.container{padding:40px;max-width:900px;margin:auto}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.muted{color:#777}
+.like-btn{background:#ff4f7a;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer}
+footer{text-align:center;padding:20px;background:#111;color:#fff}
+.fade-in{animation:fade 1s ease forwards}
+.delay{animation-delay:.5s}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style>
+
+<!-- ================= script.js ================= -->
+<script>
+const blogs=[
+ {id:1,title:"Why JavaScript is Powerful",date:"Jan 2026",content:"JavaScript enables dynamic, interactive websites."},
+ {id:2,title:"Modern Web Design Trends",date:"Feb 2026",content:"Minimal UI, animations and performance matter."}
+];
+
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('show')}
+
+function loadBlogs(){
+ const list=document.getElementById('blogList');
+ if(!list) return;
+ list.innerHTML='';
+ blogs.forEach(b=>{
+  list.innerHTML+=`<div class='card'><h3>${b.title}</h3><p>${b.date}</p><a href='post.html?id=${b.id}'>Read More</a></div>`;
+ });
+}
+
+function searchBlogs(q){
+ const list=document.getElementById('blogList');
+ list.innerHTML='';
+ blogs.filter(b=>b.title.toLowerCase().includes(q.toLowerCase()))
+ .forEach(b=>list.innerHTML+=`<div class='card'><h3>${b.title}</h3><p>${b.date}</p><a href='post.html?id=${b.id}'>Read More</a></div>`);
+}
+
+function loadPost(){
+ const p=new URLSearchParams(window.location.search).get('id');
+ const blog=blogs.find(b=>b.id==p);
+ if(!blog) return;
+ document.getElementById('postTitle').innerText=blog.title;
+ document.getElementById('postDate').innerText=blog.date;
+ document.getElementById('postContent').innerText=blog.content;
+}
+
+let likes=0;
+function likePost(){document.getElementById('likeCount').innerText=++likes}
+
+function sendMessage(e){e.preventDefault();alert('Message sent successfully!')}
+
+loadBlogs();loadPost();
+</script>
+/blog-site
+ ├── index.html
+ ├── blogs.html
+ ├── post.html
+ ├── about.html
+ ├── contact.html
+ ├── style.css
+ └── script.js
